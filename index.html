@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Good Morning.</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;background:linear-gradient(180deg,#fff,#fff7fa 55%,#ffeef5);overflow-x:hidden;color:#6f5663}
+section{min-height:100vh;display:flex;justify-content:center;align-items:center;padding:30px}
+.card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);padding:28px;border-radius:24px;max-width:520px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.06);text-align:center}
+h1{font-family:Great Vibes,cursive;font-size:3.2rem;color:#ff5d9e}
+.sub{margin-top:8px;font-size:14px;letter-spacing:3px;color:#b18c9d;text-transform:lowercase}
+button{margin-top:24px;padding:14px 30px;border:none;border-radius:999px;background:#ff72ae;color:#fff;font-size:1rem;cursor:pointer;transition:.25s}
+button:hover{transform:scale(1.04)}
+.small{font-size:1.05rem;line-height:2}
+.flower{position:fixed;top:-40px;font-size:18px;opacity:.22;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{
+0%{transform:translateY(-40px) translateX(0);opacity:0}
+10%{opacity:.22}
+100%{transform:translateY(110vh) translateX(25px);opacity:0}
+}
+.envelope{width:220px;height:140px;background:#ffc4db;position:relative;border-radius:0 0 12px 12px;cursor:pointer}
+.envelope:before{content:"";position:absolute;border-left:110px solid transparent;border-right:110px solid transparent;border-top:70px solid #ff92be;top:0;transform-origin:top;transition:.8s}
+.letter{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:10px;padding:20px;transform:translateY(70px);opacity:0;transition:1s}
+.open:before{transform:rotateX(180deg)}
+.open .letter{transform:translateY(-80px);opacity:1}
+</style>
+</head>
+<body>
+<audio id="bgm" src="illbethere.mp3" loop></audio>
+
+<section id="s1"><div class="card">
+<h1>Good Morning.</h1>
+<p class="sub">for someone special</p>
+<button onclick="start()">Open My Morning Letter</button>
+</div></section>
+
+<section id="s2"><div class="card">
+<p class="small">
+Good morning hun,<br><br>
+aku berharap pagi ini kamu semangat buat jalanin aktivitas kamu.<br><br>
+Jangan lupa sarapan dan berdoa sebelum beraktivitas ya.
+</p>
+<button onclick="gotoSec('s3')">Continue →</button>
+</div></section>
+
+<section id="s3"><div class="card">
+<p class="small">
+maaf kalau webnya jelek, idk i'm trying tho.<br><br>
+semoga hari ini mataharinya belum mau peluk kamu dulu ya.<br><br>
+semoga hujannya juga lagi males nangis hari ini.<br><br>
+semoga anginnya sejuk buat nemenin kamu.<br><br>
+SEMANGATTTT!!!
+</p>
+<button onclick="gotoSec('s4')">Open Letter</button>
+</div></section>
+
+<section id="s4">
+<div class="envelope" onclick="this.classList.toggle('open')">
+<div class="letter">
+<b>Semangat, Baby. 🤍</b><br><br>
+Semoga kamu nggak kecapean banget hari ini ya.<br><br>
+<b>Semangat, semangat, semangat.</b><br><br>
+— Faiz
+</div>
+</div>
+</section>
+
+<script>
+for(let i=0;i<3;i++){
+ let f=document.createElement("div");
+ f.className="flower";
+ f.textContent="🌸";
+ f.style.left=Math.random()*100+"vw";
+ f.style.animationDuration=(18+Math.random()*12)+"s";
+ f.style.animationDelay=(-Math.random()*20)+"s";
+ document.body.appendChild(f);
+}
+function start(){
+document.getElementById("bgm").play().catch(()=>{});
+gotoSec("s2");
+}
+function gotoSec(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+</script>
+</body>
+</html>
